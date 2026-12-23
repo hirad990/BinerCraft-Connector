@@ -5,8 +5,8 @@
   <artifactId>binerconnector-paper</artifactId>
   <dependencies>
     <dependency><groupId>ir.binercraft</groupId><artifactId>binerconnector-common</artifactId><version>1.0.0</version></dependency>
-    <dependency><groupId>io.papermc.paper</groupId><artifactId>paper-api</artifactId><version>\${paper.version}</version><scope>provided</scope></dependency>
-    <dependency><groupId>net.luckperms</groupId><artifactId>api</artifactId><version>\${luckperms.version}</version><scope>provided</scope></dependency>
+    <dependency><groupId>io.papermc.paper</groupId><artifactId>paper-api</artifactId><version>1.21.11-R0.1-SNAPSHOT</version><scope>provided</scope></dependency>
+    <dependency><groupId>net.luckperms</groupId><artifactId>api</artifactId><version>5.4</version><scope>provided</scope></dependency>
   </dependencies>
   <build>
     <finalName>BinerConnector-Paper</finalName>
