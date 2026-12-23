@@ -1,0 +1,16 @@
+name: BinerConnector
+version: 1.0.0
+main: ir.binercraft.connector.paper.BinerConnectorPaper
+api-version: '1.21'
+author: BinerCraft
+description: Links Minecraft accounts to BinerCraft and synchronizes network playtime and ranks.
+softdepend: [LuckPerms]
+commands:
+  connect-site:
+    description: Link your Minecraft account to your BinerCraft website account.
+    usage: /connect-site <6-digit-code>
+    permission: binerconnector.link
+permissions:
+  binerconnector.link:
+    description: Allows a player to link their Minecraft account to BinerCraft.
+    default: true
