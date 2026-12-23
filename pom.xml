@@ -11,7 +11,7 @@
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     <maven.compiler.release>21</maven.compiler.release>
     <paper.version>1.21.11-R0.1-SNAPSHOT</paper.version>
-    <velocity.version>3.4.0-SNAPSHOT</velocity.version>
+    <velocity.version>3.5.0-SNAPSHOT</velocity.version>
     <luckperms.version>5.4</luckperms.version>
   </properties>
   <repositories>
