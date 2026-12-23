@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>ir.binercraft</groupId>
+  <artifactId>binerconnector-parent</artifactId>
+  <version>1.0.0</version>
+  <packaging>pom</packaging>
+  <name>BinerConnector</name>
+  <modules><module>common</module><module>paper</module><module>velocity</module></modules>
+  <properties>
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    <maven.compiler.release>21</maven.compiler.release>
+    <paper.version>1.21.11-R0.1-SNAPSHOT</paper.version>
+    <velocity.version>3.4.0-SNAPSHOT</velocity.version>
+    <luckperms.version>5.4</luckperms.version>
+  </properties>
+  <repositories>
+    <repository><id>papermc</id><url>https://repo.papermc.io/repository/maven-public/</url></repository>
+    <repository><id>luckperms</id><url>https://repo.lucko.me/</url></repository>
+  </repositories>
+  <build>
+    <plugins>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId><artifactId>maven-compiler-plugin</artifactId><version>3.13.0</version>
+        <configuration><release>21</release><encoding>UTF-8</encoding></configuration>
+      </plugin>
+    </plugins>
+    <pluginManagement>
+      <plugins>
+        <plugin>
+          <groupId>org.apache.maven.plugins</groupId><artifactId>maven-shade-plugin</artifactId><version>3.6.0</version>
+          <executions><execution><phase>package</phase><goals><goal>shade</goal></goals></execution></executions>
+          <configuration>
+            <createDependencyReducedPom>false</createDependencyReducedPom>
+            <minimizeJar>false</minimizeJar>
+            <relocations><relocation><pattern>com.google.gson</pattern><shadedPattern>ir.binercraft.connector.libs.gson</shadedPattern></relocation></relocations>
+            <filters><filter><artifact>*:*</artifact><excludes><exclude>META-INF/*.SF</exclude><exclude>META-INF/*.DSA</exclude><exclude>META-INF/*.RSA</exclude></excludes></filter></filters>
+          </configuration>
+        </plugin>
+      </plugins>
+    </pluginManagement>
+  </build>
+</project>
