@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <parent><groupId>ir.binercraft</groupId><artifactId>binerconnector-parent</artifactId><version>1.0.0</version></parent>
+  <artifactId>binerconnector-paper</artifactId>
+  <dependencies>
+    <dependency><groupId>ir.binercraft</groupId><artifactId>binerconnector-common</artifactId><version>1.0.0</version></dependency>
+    <dependency><groupId>io.papermc.paper</groupId><artifactId>paper-api</artifactId><version>\${paper.version}</version><scope>provided</scope></dependency>
+    <dependency><groupId>net.luckperms</groupId><artifactId>api</artifactId><version>\${luckperms.version}</version><scope>provided</scope></dependency>
+  </dependencies>
+  <build>
+    <finalName>BinerConnector-Paper</finalName>
+    <plugins>
+      <plugin><groupId>org.apache.maven.plugins</groupId><artifactId>maven-shade-plugin</artifactId></plugin>
+    </plugins>
+  </build>
+</project>
