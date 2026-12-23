@@ -101,4 +101,4 @@ Commands are sent only from the authenticated BinerCraft API to the configured d
 
 ## Compatibility
 
-This release targets Java 21, the Paper 1.21.11 API and the Velocity 3.4 API line. Check the target server's Java requirement before deployment. API network requests are performed off the Paper main thread.
+This release targets Java 21, the Paper 1.21.11 API and the Velocity 3.5 API line. Check the target server's Java requirement before deployment. API network requests are performed off the Paper main thread.
