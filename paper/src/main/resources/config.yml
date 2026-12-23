@@ -1,0 +1,15 @@
+# BinerConnector Paper configuration
+api-base-url: "https://binercraft.ir/bapi/api/connector"
+api-key: "REPLACE_WITH_THE_SAME_SECRET_AS_BAPI"
+# Must match the backend server name registered in velocity.toml.
+server-id: "survival"
+stats-sync-seconds: 60
+command-poll-seconds: 5
+# Commands received from paid products are rejected unless their prefix is listed here.
+# Keep this list as narrow as your LuckPerms/economy/crate setup allows.
+allowed-command-prefixes:
+  - "lp user"
+  - "lp group"
+  - "luckperms user"
+  - "eco give"
+  - "give"
