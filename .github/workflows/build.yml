@@ -1,0 +1,35 @@
+name: Build BinerConnector
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+      - name: Build Paper and Velocity plugins
+        run: mvn -B -ntp clean package
+      - name: Upload plugin JARs
+        uses: actions/upload-artifact@v4
+        with:
+          name: BinerConnector-Paper-and-Velocity
+          path: |
+            paper/target/BinerConnector-Paper.jar
+            velocity/target/BinerConnector-Velocity.jar
+          if-no-files-found: error
+          retention-days: 14
