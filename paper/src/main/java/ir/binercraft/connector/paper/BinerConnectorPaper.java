@@ -45,6 +45,7 @@ public final class BinerConnectorPaper extends JavaPlugin implements Listener, C
     private YamlConfiguration playtimeData;
     private File playtimeFile;
     private String serverId;
+    private long lastQueuePollWarningAt;
 
     @Override
     public void onEnable() {
@@ -261,7 +262,11 @@ public final class BinerConnectorPaper extends JavaPlugin implements Listener, C
                 }
             }
         } catch (Exception exception) {
-            getLogger().fine("Command queue poll failed: " + exception.getMessage());
+            long now = System.currentTimeMillis();
+            if (now - lastQueuePollWarningAt >= 60_000L) {
+                lastQueuePollWarningAt = now;
+                getLogger().warning("Could not poll the BinerCraft shop command queue: " + exception.getMessage());
+            }
         }
     }
 
@@ -302,6 +307,11 @@ public final class BinerConnectorPaper extends JavaPlugin implements Listener, C
             result = exception.getMessage() == null ? "Command rejected." : exception.getMessage();
         }
 
+        if (success) {
+            getLogger().info("Dispatched BinerConnector shop command " + id + " for " + username + " on " + serverId + ".");
+        } else {
+            getLogger().warning("BinerConnector shop command " + id + " was not dispatched on " + serverId + ": " + result);
+        }
         acknowledge(id, success, result);
     }
 
